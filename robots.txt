@@ -1,7 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /old/
-Disallow: /2/
-Disallow: /archive/
+Disallow: /2026-12/
 
 Sitemap: https://studio.tomiabe.com/sitemap.xml
