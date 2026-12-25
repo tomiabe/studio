@@ -1,0 +1,269 @@
+/* Blank 3 (useblank.design, Craftwork, MIT) ported to a static site.
+   Blank ships as React + Tailwind, so its components cannot run here. What can
+   run is the layer that makes it Blank: the palette, the semantic roles, the
+   derived radius, the light and the motion. Values are theirs verbatim; only
+   `.dark` became `:root[data-theme="dark"]` because this site switches themes
+   with an attribute. A component below references a role, never a palette step,
+   so a new look is an edit to this file and nothing else. */
+
+@font-face{font-family:"Roobert";src:url("/assets/brand/roobert-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Roobert";src:url("/assets/brand/roobert-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Roobert";src:url("/assets/brand/roobert-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+/* Same advance widths as Roobert Regular, so a line never reflows when the real
+   face arrives. Measured at 100px over two prose strings: Roobert runs 99.7% and
+   100.0% of Helvetica Neue, so the fallback needs almost no correction. */
+@font-face{font-family:"Roobert for now";src:local("HelveticaNeue"),local("Helvetica Neue"),local("Arial");size-adjust:99.8%;font-weight:400;font-display:swap}
+
+/* layer 1 — palette. The only place a hex lives. */
+:root{
+  color-scheme:light;
+
+  --neutral-50:#fbfbfc;
+  --neutral-100:#f7f7f8;
+  --neutral-200:#e9eaec;
+  --neutral-300:#dee0e3;
+  --neutral-400:#c8cad0;
+  --neutral-500:#9ba0aa;
+  --neutral-600:#5e636e;
+  --neutral-700:#333842;
+  --neutral-800:#1f2228;
+  --neutral-900:#14151a;
+  --neutral-950:#0b0c0e;
+
+  --purple-50:#f7f1fd;
+  --purple-100:#ece0fb;
+  --purple-200:#dcc6f7;
+  --purple-300:#c4a1f1;
+  --purple-400:#ab79ec;
+  --purple-500:#924fe8;
+  --purple-600:#741de2;
+  --purple-700:#5f17b8;
+  --purple-900:#2f0b5c;
+  --purple-950:#1c0736;
+
+  --green-500:#26bd6c;
+  --amber-500:#f48e2f;
+  --blue-500:#4778f5;
+  --red-500:#e6483d;
+
+  --white:#ffffff;
+  --black:#000000;
+}
+
+/* layer 2 — roles. Two accents, and only two: primary is the action color and
+   stays ink; brand is the identity color behind focus, selection and checked. */
+:root{
+  --radius:0.625rem;
+  --radius-lg:var(--radius);
+  --radius-xl:calc(var(--radius) + 2px);
+  --radius-2xl:calc(var(--radius) + 6px);
+  --radius-3xl:calc(var(--radius) + 10px);
+  --radius-4xl:calc(var(--radius) + 14px);
+  --radius-full:9999px;
+
+  --background:var(--white);
+  --foreground:var(--neutral-900);
+  --card:var(--white);
+  --card-foreground:var(--neutral-900);
+  --popover:var(--white);
+  --muted:var(--neutral-100);
+  --muted-foreground:var(--neutral-600);
+  --accent:var(--neutral-100);
+
+  --primary:var(--neutral-900);
+  --primary-foreground:var(--white);
+  --primary-hover:color-mix(in oklab, var(--primary) 85%, var(--background));
+
+  /* The one knob. Point it at a house color and focus, selection and the
+     checked state all follow, because they are mixed from it below. */
+  --brand:var(--purple-500);
+  --brand-hover:var(--purple-600);
+  --brand-subtle:var(--purple-50);
+  --brand-foreground:var(--white);
+
+  --border:var(--neutral-300);
+  --hairline:color-mix(in oklab, var(--foreground) 10%, transparent);
+  --input:var(--neutral-300);
+  --input-field:var(--white);
+  --input-hover:var(--neutral-400);
+  --ring:var(--brand);
+  --focus-ring:color-mix(in oklab, var(--brand) 35%, transparent);
+
+  --item-outline:var(--white);
+  --item-outline-hover:var(--neutral-100);
+  --item-secondary:color-mix(in oklab, var(--neutral-900) 5%, transparent);
+  --item-secondary-hover:color-mix(in oklab, var(--neutral-900) 10%, transparent);
+  --item-selected:color-mix(in oklab, var(--brand) 8%, transparent);
+  --item-selected-border:color-mix(in oklab, var(--brand) 20%, transparent);
+  --track:color-mix(in oklab, var(--neutral-900) 8%, transparent);
+
+  /* Raised surfaces are lit, not outlined. */
+  --highlight:var(--white);
+  --glow:color-mix(in oklab, var(--neutral-900) 6%, transparent);
+  --card-edge:inset 0 1px 0 var(--highlight);
+  --field-shadow:
+    0 1px 2px color-mix(in oklab, var(--neutral-900) 5%, transparent),
+    inset 0 -1px 1px color-mix(in oklab, var(--black) 10%, transparent);
+  --tooltip-shadow:
+    0 3px 10px -2px color-mix(in oklab, var(--neutral-900) 2%, transparent),
+    0 10px 16px -3px color-mix(in oklab, var(--neutral-900) 5%, transparent);
+
+  /* Device mockups: the glass stays near black in both themes, the chassis
+     lightens in light and darkens in dark so it reads against the page. */
+  --device:var(--neutral-950);
+  --device-frame:var(--neutral-300);
+
+  --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out:cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-spring:cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-hover:150ms;
+  --dur-menu:150ms;
+  --dur-panel:280ms;
+  --press:scale(0.97);
+
+  --font-sans:"Roobert", "Roobert for now", system-ui, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:ui-monospace, "SF Mono", Menlo, monospace;
+  --tracking-display:-0.03em;
+
+  --text-xs:12px;
+  --text-sm:14px;
+  --text-base:16px;
+  --text-lg:18px;
+  --text-xl:20px;
+  --text-2xl:24px;
+  --leading-tight:1.09;
+  --leading-normal:1.5;
+  --leading-relaxed:1.65;
+
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:20px;
+  --space-6:24px;
+  --space-8:32px;
+  --space-10:40px;
+  --space-12:48px;
+  --space-16:64px;
+  --space-24:96px;
+}
+
+:root[data-theme="dark"]{
+  color-scheme:dark;
+
+  --background:var(--neutral-950);
+  --foreground:var(--white);
+  --card:var(--neutral-950);
+  --card-foreground:var(--white);
+  --popover:var(--neutral-800);
+  --muted:var(--neutral-800);
+  --muted-foreground:var(--neutral-400);
+  --accent:var(--neutral-700);
+
+  --primary:var(--white);
+  --primary-foreground:var(--neutral-950);
+
+  --brand:var(--purple-500);
+  --brand-hover:var(--purple-400);
+  --brand-subtle:var(--purple-950);
+  --brand-foreground:var(--white);
+
+  --border:color-mix(in oklab, var(--white) 10%, transparent);
+  --hairline:color-mix(in oklab, var(--white) 12%, transparent);
+  --input:color-mix(in oklab, var(--white) 15%, transparent);
+  --input-field:color-mix(in oklab, var(--white) 3%, transparent);
+  --input-hover:color-mix(in oklab, var(--white) 24%, transparent);
+  --focus-ring:color-mix(in oklab, var(--brand) 45%, transparent);
+
+  --item-outline:var(--neutral-900);
+  --item-outline-hover:var(--neutral-800);
+  --item-secondary:color-mix(in oklab, var(--white) 10%, transparent);
+  --item-secondary-hover:color-mix(in oklab, var(--white) 15%, transparent);
+  --item-selected:color-mix(in oklab, var(--brand) 18%, transparent);
+  --item-selected-border:color-mix(in oklab, var(--brand) 35%, transparent);
+  --track:color-mix(in oklab, var(--white) 15%, transparent);
+
+  --highlight:color-mix(in oklab, var(--white) 7%, transparent);
+  --glow:color-mix(in oklab, var(--white) 14%, transparent);
+  --field-shadow:
+    0 1px 2px color-mix(in oklab, var(--black) 30%, transparent),
+    inset 0 -1px 1px color-mix(in oklab, var(--black) 20%, transparent);
+  --device:var(--black);
+  --device-frame:var(--neutral-700);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font:400 var(--text-base)/var(--leading-normal) var(--font-sans);color:var(--foreground);background:var(--background);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;font-family:var(--font-sans);font-weight:500;letter-spacing:var(--tracking-display);line-height:var(--leading-tight)}
+p{margin:0}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;margin:0;padding:0;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus{outline:none}
+:focus-visible{box-shadow:0 0 0 3px var(--focus-ring)}
+@media (forced-colors: active){
+  :focus-visible{outline:2px solid Highlight}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important}
+}
+
+/* --- Button: four steps of emphasis, pill at any radius, ink to stay ink. --- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);
+  min-height:40px;padding:0 var(--space-4);border:1px solid transparent;border-radius:var(--radius-full);
+  background:var(--primary);color:var(--primary-foreground);
+  font-size:var(--text-sm);font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;
+  transition:background var(--dur-hover) var(--ease-out),color var(--dur-hover) var(--ease-out),transform var(--dur-hover) var(--ease-spring);
+}
+.btn:hover{background:var(--primary-hover)}
+.btn:active{transform:var(--press)}
+.btn[data-tone="secondary"]{background:var(--item-secondary);color:var(--foreground)}
+.btn[data-tone="secondary"]:hover{background:var(--item-secondary-hover)}
+.btn[data-tone="outline"]{border-color:var(--border);background:var(--item-outline);color:var(--foreground)}
+.btn[data-tone="outline"]:hover{background:var(--item-outline-hover)}
+.btn[data-tone="ghost"]{background:transparent;color:var(--muted-foreground)}
+.btn[data-tone="ghost"]:hover{background:var(--item-secondary);color:var(--foreground)}
+.btn[data-size="sm"]{min-height:32px;padding:0 var(--space-3);font-size:var(--text-xs)}
+
+/* --- Chip: a label, not a button. --- */
+.chip{
+  display:inline-flex;align-items:center;gap:var(--space-2);height:22px;padding:0 var(--space-2);
+  border-radius:var(--radius-full);font-size:11px;font-weight:500;line-height:1;
+  color:var(--muted-foreground);box-shadow:inset 0 0 0 1px color-mix(in oklab, var(--foreground) 12%, transparent);
+  font-variant-numeric:tabular-nums;
+}
+.chip[data-tone="selected"]{color:var(--brand);box-shadow:inset 0 0 0 1px var(--item-selected-border);background:var(--item-selected)}
+
+/* --- Card: lit at the top edge, hairline rather than a drawn border. --- */
+.card{
+  background:var(--card);color:var(--card-foreground);
+  border-radius:var(--radius-2xl);
+  box-shadow:inset 0 0 0 1px var(--hairline),var(--card-edge);
+}
+
+/* --- Field --- */
+.field{
+  width:100%;min-height:40px;padding:0 var(--space-3);
+  background:var(--input-field);color:var(--foreground);
+  border:1px solid var(--input);border-radius:var(--radius-xl);box-shadow:var(--field-shadow);
+  font:inherit;transition:border-color var(--dur-hover) var(--ease-out);
+}
+.field:hover{border-color:var(--input-hover)}
+.field:focus-visible{border-color:var(--brand);box-shadow:0 0 0 3px var(--focus-ring)}
+.field::placeholder{color:var(--muted-foreground)}
+
+/* --- Segmented control (the theme switch) --- */
+.segmented{
+  display:inline-flex;gap:2px;padding:3px;border-radius:var(--radius-full);
+  background:var(--item-secondary);box-shadow:inset 0 0 0 1px var(--hairline);
+}
+.segmented button{
+  display:grid;place-items:center;width:32px;height:26px;border-radius:var(--radius-full);
+  color:var(--muted-foreground);transition:background var(--dur-hover) var(--ease-out),color var(--dur-hover) var(--ease-out);
+}
+.segmented button svg{width:16px;height:16px;display:block}
+.segmented button:hover{color:var(--foreground)}
+.segmented button[aria-pressed="true"]{background:var(--card);color:var(--foreground);box-shadow:var(--field-shadow)}
+
+.separator{border:0;border-top:1px solid var(--hairline);margin:0}

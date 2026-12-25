@@ -1,0 +1,108 @@
+/* Case study template, built from "Studio / Case study / FFCC / Takeover style B
+   / Masthead" on the Doop canvas. One document carries all three tiers, so the
+   tablet and mobile frames' values live in the two media blocks at the bottom.
+   The takeover is the project's own ground: --c and --on come from the project,
+   everything else is the studio's tokens from v2/style.css. */
+:root{
+  --studio-desk:#dee0e3;
+  --text-3xl:28px;
+  --text-4xl:36px;
+  --tracking-tight:-0.02em;
+  --leading-copy:1.68;
+  --space-20:80px;
+  --mock-drop-1:color-mix(in oklab, var(--foreground) 45%, transparent);
+  --mock-drop-2:color-mix(in oklab, var(--foreground) 25%, transparent);
+  --mock-edge:color-mix(in oklab, var(--background) 40%, transparent);
+}
+:root[data-theme="dark"]{
+  --studio-desk:var(--neutral-900);
+  --mock-drop-1:rgba(0, 0, 0, .55);
+  --mock-drop-2:rgba(0, 0, 0, .4);
+  --mock-edge:rgba(255, 255, 255, .1);
+}
+
+/* The project ground. A new study adds its own pair here rather than restyling
+   the stage, so the chips, the chassis ring and the ink all follow one source. */
+.panel{position:relative}
+.panel[data-project="ffcc"]{--c:#ffc324;--on:#1b1505}
+
+.stage{position:relative;box-sizing:border-box;min-height:760px;display:grid;grid-template-rows:auto auto;justify-items:center;align-content:center;gap:var(--space-10);padding:calc(var(--space-6) + 40px + var(--space-10)) var(--space-16) var(--space-20);background:var(--c);color:var(--on)}
+.masthead{margin:0;max-width:780px;text-align:center}
+.masthead h2{margin:0;font-size:var(--text-feature);font-weight:500;line-height:1.04;letter-spacing:-0.025em}
+.masthead p{margin:var(--space-3) 0 0;font-size:var(--text-sm);opacity:.8;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-1) var(--space-2)}
+.masthead p span{white-space:nowrap}
+.masthead p i{font-style:normal;opacity:.6;margin-left:var(--space-2)}
+
+/* Copy link left of Close, both pinned to the corner the takeover has no browser
+   chrome for. 12px between two 40px chips keeps them reading as two actions. */
+.stage-utils{position:absolute;z-index:3;top:var(--space-6);right:var(--space-6);display:flex;align-items:center;gap:var(--space-3)}
+.chip{position:relative;display:inline-flex;align-items:center;gap:var(--space-2);height:40px;padding:0 var(--space-4) 0 var(--space-3);border-radius:var(--radius-xl);color:var(--on, var(--foreground));background:color-mix(in oklab, var(--on, var(--foreground)) 16%, transparent);box-shadow:inset 0 0 0 1px color-mix(in oklab, var(--on, var(--foreground)) 45%, transparent);font-size:var(--text-sm);font-weight:500;line-height:1;text-decoration:none;white-space:nowrap}
+.chip svg{width:16px;height:16px;flex:none}
+button.chip{border:0;font-family:inherit;cursor:pointer}
+.chip .i-link,.chip .i-done,.chip .txt-done{display:none}
+.chip[data-action="copy"] .i-close{display:none}
+.chip[data-action="copy"] .i-link{display:block}
+.chip[data-action="copy"][data-state="copied"] .i-link{display:none}
+.chip[data-action="copy"][data-state="copied"] .i-done{display:block}
+.chip[data-action="copy"][data-state="copied"] .txt-idle{display:none}
+.chip[data-action="copy"][data-state="copied"] .txt-done{display:inline}
+.chip:hover{background:color-mix(in oklab, var(--on, var(--foreground)) 24%, transparent)}
+.chip:active{transform:scale(.97)}
+.chip:focus-visible{outline:2px solid var(--studio-accent);outline-offset:2px}
+
+.mock{margin:0;width:min(880px, 100%);box-sizing:border-box;padding:10px;border-radius:var(--radius-3xl);background:var(--studio-desk);box-shadow:0 40px 70px -28px var(--mock-drop-1), 0 8px 20px -10px var(--mock-drop-2), inset 0 1px 0 var(--mock-edge), 0 0 0 1px color-mix(in oklab, var(--on) 16%, transparent)}
+.mock-chrome{display:flex;align-items:center;gap:6px;height:26px;padding:0 10px}
+.mock-dot{width:8px;height:8px;border-radius:50%;background:color-mix(in oklab, var(--foreground) 30%, transparent)}
+.mock-screen{overflow:hidden;border-radius:var(--radius-2xl);background:var(--background);box-shadow:inset 0 0 0 1px color-mix(in oklab, var(--foreground) 8%, transparent)}
+.mock-screen img{display:block;width:100%;height:auto}
+
+.doc{display:grid;gap:var(--space-12);padding:var(--space-24) 0}
+.measure{box-sizing:border-box;width:min(680px, 100% - var(--space-24));margin-inline:auto}
+.rail{box-sizing:border-box;width:min(1000px, 100% - var(--space-24));margin-inline:auto}
+.lead{margin:0;font-size:var(--text-3xl);font-weight:500;line-height:1.28;letter-spacing:var(--tracking-tight)}
+.block{display:grid;gap:var(--space-4)}
+.block h3{margin:0;font-size:var(--text-2xl);font-weight:500;line-height:1.2;letter-spacing:var(--tracking-tight)}
+.block h3.statement{font-size:var(--text-3xl);line-height:1.28}
+.block p{margin:0;line-height:var(--leading-copy);color:color-mix(in oklab, var(--foreground) 78%, transparent)}
+.block p a{color:var(--foreground);text-decoration:underline;text-underline-offset:3px}
+
+.stats{display:grid;grid-template-columns:repeat(3, 1fr);gap:var(--space-6);margin:0}
+.stats>div{border-top:1px solid var(--studio-line);padding-top:var(--space-3)}
+.stats strong{display:block;font-size:var(--text-2xl);font-weight:500;letter-spacing:var(--tracking-tight)}
+.stats span{display:block;margin-top:var(--space-1);font-size:var(--text-sm);color:var(--studio-muted)}
+.info-links{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-2)}
+
+/* Plate: the campaign image at its own ratio with its caption under it. One per
+   row, so a study never becomes a two-column gallery. */
+.plate{margin:0;display:grid;gap:var(--space-3)}
+.plate-frame{border-radius:var(--radius-2xl);box-shadow:0 0 0 1px var(--studio-line);overflow:hidden;background:var(--background)}
+.plate-frame img{display:block;width:100%;height:auto}
+.plate figcaption{font-size:var(--text-sm);color:var(--studio-muted)}
+
+@media(max-width:900px){
+  .stage{min-height:620px;gap:var(--space-8);padding:calc(var(--space-6) + 40px + var(--space-8)) var(--space-10) var(--space-20)}
+  .masthead{max-width:620px}
+  .mock{width:min(720px, 100%);box-shadow:0 32px 56px -24px var(--mock-drop-1), 0 6px 16px -8px var(--mock-drop-2), inset 0 1px 0 var(--mock-edge), 0 0 0 1px color-mix(in oklab, var(--on) 16%, transparent)}
+  .doc{gap:var(--space-10);padding:var(--space-16) 0}
+  .measure,.rail{width:min(680px, 100% - var(--space-16))}
+  .stats{gap:var(--space-5)}
+}
+
+/* Phone tier. The masthead drops to --text-4xl, the rail collapses onto the
+   measure so the study stays one column, and the chips go icon-only so they never
+   crowd the corner. Their labels stay in the DOM for screen readers. */
+@media(max-width:680px){
+  .stage{min-height:520px;gap:var(--space-8);padding:calc(var(--space-5) + 40px + var(--space-8)) var(--space-6) var(--space-16)}
+  .masthead{max-width:342px}
+  .masthead h2{margin:0 auto;max-width:300px;font-size:var(--text-4xl);line-height:1.06}
+  .stage-utils{top:var(--space-5);right:var(--space-5)}
+  .chip{width:40px;padding:0;justify-content:center}
+  .chip .txt-idle,.chip .txt-done{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+  .mock{width:100%;padding:8px;border-radius:var(--radius-2xl);box-shadow:0 24px 44px -20px var(--mock-drop-1), 0 4px 12px -6px var(--mock-drop-2), inset 0 1px 0 var(--mock-edge), 0 0 0 1px color-mix(in oklab, var(--on) 16%, transparent)}
+  .mock-chrome{gap:5px;height:22px;padding:0 8px}
+  .mock-dot{width:7px;height:7px}
+  .mock-screen{border-radius:var(--radius-xl)}
+  .doc{gap:var(--space-8);padding:var(--space-16) 0}
+  .measure,.rail{width:min(680px, 100% - var(--space-6))}
+  .stats{grid-template-columns:1fr;gap:var(--space-5)}
+}

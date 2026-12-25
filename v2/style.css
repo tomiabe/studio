@@ -1,46 +1,355 @@
-:root{--color-ground:#f6f6f6;--color-surface:#ffffff;--color-surface-raised:#f9f9f9;--color-surface-strong:#f0f0f0;--color-surface-hover:#e8e8e8;--color-ink:#202020;--color-ink-secondary:#646464;--color-border:rgba(0, 0, 0, 0.08);--color-border-strong:rgba(0, 0, 0, 0.16);--color-solid:#202020;--color-solid-hover:#383838;--color-on-solid:#ffffff;--color-accent:#5c4a40;--color-accent-soft:#f1ebe6;--color-accent-border:#d7c7bc;--color-shadow:rgba(0, 0, 0, 0.10);--radius-lg:8px;--radius-xl:10px;--radius-4xl:20px;--radius-5xl:24px;--spacing-2:8px;--spacing-3:12px;--spacing-4:16px;--spacing-5:20px;--spacing-6:24px;--spacing-7:32px;--spacing-8:40px;--spacing-9:48px;--spacing-10:64px;--spacing-12:96px;--font-display:"Heldane Text", serif;--font-sans:"Inter", sans-serif;--font-weight-medium:500;--text-xs:12px;--text-sm:14px;--text-base:16px;--text-lg:18px;--text-2xl:24px;--text-3xl:28px;--text-5xl:44px;--leading-none:1;--leading-tight:1.02;--leading-normal:1.55;--leading-relaxed:1.68;--tracking-tight:-0.02em}
-:root[data-theme="dark"],[data-theme="dark"]{--color-ground:#000000;--color-surface:#111111;--color-surface-raised:#191919;--color-surface-strong:#222222;--color-surface-hover:#2a2a2a;--color-ink:#eeeeee;--color-ink-secondary:#b4b4b4;--color-border:rgba(255, 255, 255, 0.09);--color-border-strong:rgba(255, 255, 255, 0.16);--color-solid:#ffffff;--color-solid-hover:#e6e6e6;--color-on-solid:#000000;--color-accent:#d8c4b4;--color-accent-soft:#2b231f;--color-accent-border:#5a4b41;--color-shadow:rgba(0, 0, 0, 0.55);--radius-lg:8px;--radius-xl:10px;--radius-4xl:20px;--radius-5xl:24px;--spacing-2:8px;--spacing-3:12px;--spacing-4:16px;--spacing-5:20px;--spacing-6:24px;--spacing-7:32px;--spacing-8:40px;--spacing-9:48px;--spacing-10:64px;--spacing-12:96px;--font-display:"Heldane Text", serif;--font-sans:"Inter", sans-serif;--font-weight-medium:500;--text-xs:12px;--text-sm:14px;--text-base:16px;--text-lg:18px;--text-2xl:24px;--text-3xl:28px;--text-5xl:44px;--leading-none:1;--leading-tight:1.02;--leading-normal:1.55;--leading-relaxed:1.68;--tracking-tight:-0.02em}
-*{box-sizing:border-box;margin:0}body{font-family:var(--font-sans);color:var(--color-ink);background:var(--color-ground);line-height:var(--leading-normal)}a{color:inherit}h1,h2,h3{font-family:var(--font-display);font-weight:400;letter-spacing:var(--tracking-tight);line-height:var(--leading-tight)}.wrap{max-width:1440px;margin:auto;padding:var(--spacing-4)}.shell{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-5xl);overflow:hidden}.top{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-5);padding:var(--spacing-6) var(--spacing-8);border-bottom:1px solid var(--color-border)}.brand{font-size:var(--text-base);font-weight:600;text-decoration:none}.links{display:flex;align-items:center;gap:var(--spacing-6);font-size:var(--text-sm)}.links a{text-decoration:none}.hero{padding:var(--spacing-12) var(--spacing-10);display:grid;grid-template-columns:1.2fr .8fr;gap:var(--spacing-9);align-items:end}.hero h1{font-size:clamp(48px,5.4vw,76px)}.hero p{font-size:var(--text-lg);line-height:var(--leading-relaxed);color:var(--color-ink-secondary)}.buttons{display:flex;flex-wrap:wrap;gap:var(--spacing-3);margin-top:var(--spacing-7)}.section{padding:var(--spacing-10);border-top:1px solid var(--color-border)}.section-head{display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-7);align-items:end;margin-bottom:var(--spacing-8)}.section-head h2{font-size:var(--text-5xl)}.section-head p{color:var(--color-ink-secondary);font-size:var(--text-base);line-height:var(--leading-relaxed);max-width:55ch}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--spacing-3)}.feature{background:var(--color-accent-soft);border:1px solid var(--color-accent-border);border-radius:var(--radius-4xl);padding:var(--spacing-9);display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--spacing-8)}.feature h2{font-size:var(--text-5xl)}.feature p{font-size:var(--text-base);line-height:var(--leading-relaxed);color:var(--color-ink-secondary);margin-bottom:var(--spacing-4)}.smallcards{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--spacing-3)}.smallcard{padding:var(--spacing-7);background:var(--color-surface-raised);border:1px solid var(--color-border);border-radius:var(--radius-4xl)}.smallcard h3{font-size:var(--text-3xl);margin-bottom:var(--spacing-4)}.smallcard p{font-size:var(--text-sm);color:var(--color-ink-secondary);line-height:var(--leading-relaxed)}.about{display:grid;grid-template-columns:1fr 280px;gap:var(--spacing-9)}.about h2{font-size:var(--text-5xl)}.about p{margin-top:var(--spacing-4);line-height:var(--leading-relaxed);color:var(--color-ink-secondary)}.about img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius-4xl)}.footer{display:flex;justify-content:space-between;gap:var(--spacing-4);padding:var(--spacing-7) var(--spacing-10);border-top:1px solid var(--color-border);color:var(--color-ink-secondary);font-size:var(--text-sm)}.menu{display:none}@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.links{display:none}.menu{display:block}.section{padding:var(--spacing-8)}.hero{padding:var(--spacing-10) var(--spacing-8)}.smallcards{grid-template-columns:1fr}.feature{grid-template-columns:1fr}}@media(max-width:600px){.wrap{padding:var(--spacing-2)}.top{padding:var(--spacing-5)}.grid,.section-head,.about{grid-template-columns:1fr}.hero,.section{padding:var(--spacing-7) var(--spacing-5)}.hero h1{font-size:48px}.section-head h2,.feature h2,.about h2{font-size:36px}.feature{padding:var(--spacing-6)}.about img{max-width:240px}.footer{padding:var(--spacing-6);flex-direction:column}}
+/* Studio / Home / Single column / Left-aligned hero, implemented from the Doop
+   frames on canvas kwGURTR8vH (1440, 834, 390, both themes, menu open). The tiers
+   share one document, so the responsive views are media queries here too.
+   Layout and values come from the frames; the visual system is the Blank tokens in
+   /assets/blank.css. */
 
-.theme-switch, .theme-switch{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; padding:3px; background:var(--color-surface-strong); border:1px solid var(--color-border); border-radius:var(--radius-xl); font-family:var(--font-sans); font-size:var(--text-xs); font-weight:var(--font-weight-medium); line-height:var(--leading-none); color:var(--color-ink-secondary); }
-.seg, .seg{ display:flex; align-items:center; justify-content:center; height:26px; border-radius:var(--radius-lg); }
-.theme-switch[data-active="system"] .seg-system, .theme-switch[data-active="system"].seg-system, .theme-switch[data-active="light"] .seg-light, .theme-switch[data-active="light"].seg-light, .theme-switch[data-active="dark"] .seg-dark, .theme-switch[data-active="dark"].seg-dark { background:var(--color-surface); color:var(--color-ink); box-shadow:0 1px 2px var(--color-shadow); }
+/* Studio roles: what the frames name that the system cannot. The section grounds are
+   the shipped site's palette, the five heading roles are Tomi's scale from the canvas,
+   and the surface steps are the lit greys the components sit on. Mirrored from the
+   canvas tokens value for value, light and dark. */
+:root{
+  --studio-page:#fffafb;
+  --studio-band:#f1f5f1;
+  --studio-tint:#e4f1eb;
+  --studio-line:#dce4de;
+  --studio-muted:#5f6964;
+  --studio-accent:#247a6c;
+  --studio-popover:#ffffff;
+  --studio-feature:#131515;
+  --studio-feature-ink:#fffafb;
+  --studio-feature-muted:#d2dbd5;
+  --studio-feature-accent:#7de2d1;
 
+  --surface-strong:color-mix(in oklab, var(--neutral-900) 6%, var(--card));
+  --surface-hover:color-mix(in oklab, var(--neutral-900) 11%, var(--card));
+  --line-strong:color-mix(in oklab, var(--foreground) 16%, transparent);
 
-.btn, .btn{ display:inline-flex; align-items:center; justify-content:center; gap:var(--spacing-2); height:40px; padding:0 var(--spacing-4); border-radius:var(--radius-xl); border:1px solid transparent; background:var(--color-solid); color:var(--color-on-solid); font-family:var(--font-sans); font-size:var(--text-sm); font-weight:var(--font-weight-medium); line-height:var(--leading-none); text-decoration:none; white-space:nowrap; transition:background .15s ease, border-color .15s ease, color .15s ease; }
-.btn:hover, .btn:hover { background:var(--color-solid-hover); }
-.btn:focus-visible, .btn:focus-visible { outline:2px solid var(--color-accent); outline-offset:2px; }
-.btn[data-tone="secondary"], .btn[data-tone="secondary"]{ background:var(--color-surface-strong); color:var(--color-ink); border-color:var(--color-border-strong); }
-.btn[data-tone="secondary"]:hover, .btn[data-tone="secondary"]:hover { background:var(--color-surface-hover); }
-.btn[data-tone="ghost"], .btn[data-tone="ghost"]{ background:transparent; color:var(--color-ink-secondary); border-color:transparent; }
-.btn[data-tone="ghost"]:hover, .btn[data-tone="ghost"]:hover { background:var(--color-surface-strong); color:var(--color-ink); }
-.btn[data-size="sm"], .btn[data-size="sm"]{ height:32px; padding:0 var(--spacing-3); border-radius:var(--radius-lg); font-size:var(--text-xs); }
+  --text-hero:50px;
+  --text-section:45px;
+  --text-feature:43px;
+  --text-index:30px;
+  --text-subhead:22px;
+  --text-desc:15px;
+  --leading-display:1.02;
 
+  /* Measured on the live site: the card lift, the accordion and the reveal run on
+     their own clocks, slightly off the system scale. */
+  --dur-lift:380ms;
+  --dur-accordion:500ms;
+  --dur-reveal:550ms;
+  --dur-rise:700ms;
+  --lift:cubic-bezier(.22,1,.36,1);
+  interpolate-size:allow-keywords;
+}
+:root[data-theme="dark"]{
+  --studio-page:#131515;
+  --studio-band:#202b25;
+  --studio-tint:#1c342a;
+  --studio-line:#36443c;
+  --studio-muted:#b4c1ba;
+  --studio-accent:#7de2d1;
+  --studio-popover:#1c2420;
+  --surface-strong:color-mix(in oklab, var(--white) 9%, var(--card));
+  --surface-hover:color-mix(in oklab, var(--white) 15%, var(--card));
+  --line-strong:color-mix(in oklab, var(--white) 22%, transparent);
+}
 
-.studio-card, .studio-card{background:var(--color-surface-raised);border:1px solid var(--color-border);border-radius:var(--radius-4xl);overflow:hidden;height:100%;display:flex;flex-direction:column}
-.studio-card-image, .studio-card-image{width:100%;aspect-ratio:1.5;object-fit:cover;display:block}
-.studio-card-body, .studio-card-body{padding:var(--spacing-6);display:flex;flex-direction:column;gap:var(--spacing-4);flex:1}
-.studio-card-meta, .studio-card-meta{display:flex;justify-content:space-between;gap:var(--spacing-3);color:var(--color-ink-secondary);font-size:var(--text-xs);line-height:var(--leading-normal)}
-.studio-card h3, .studio-cardh3 {font-family:var(--font-display);font-size:var(--text-3xl);font-weight:400;line-height:var(--leading-tight);letter-spacing:var(--tracking-tight);color:var(--color-ink)}
-.studio-card p, .studio-cardp {font-size:var(--text-sm);line-height:var(--leading-relaxed);color:var(--color-ink-secondary)}
-.studio-card details, .studio-carddetails {margin-top:auto;border-top:1px solid var(--color-border);padding-top:var(--spacing-4)}
-.studio-card summary, .studio-cardsummary {font-size:var(--text-sm);font-weight:500;cursor:pointer;list-style:none;color:var(--color-ink)}
-.studio-card summary::-webkit-details-marker, .studio-cardsummary::-webkit-details-marker {display:none}
-.studio-card summary:focus-visible, .studio-cardsummary:focus-visible {outline:2px solid var(--color-accent);outline-offset:4px}
-.studio-card-detail, .studio-card-detail{padding-top:var(--spacing-4);display:flex;flex-direction:column;gap:var(--spacing-3);font-size:var(--text-sm);line-height:var(--leading-relaxed)}
-.studio-card-detail a {color:var(--color-ink);text-underline-offset:4px}
+body{background:var(--studio-page);line-height:1.55}
+h1,h2,h3{line-height:var(--leading-display)}
+a{color:inherit}
+::selection{background:color-mix(in oklab, var(--brand) 24%, transparent)}
 
-/* Preview navigation, accessible focus, and theme controls. */
-.theme-switch button { border: 0; color: inherit; font: inherit; cursor: pointer; }
-.theme-switch button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
-.mobile-nav { display: none; position: relative; }
-.mobile-nav summary { list-style: none; cursor: pointer; }
-.mobile-nav summary::-webkit-details-marker { display: none; }
-.mobile-nav-panel { position: absolute; right: 0; top: calc(100% + 12px); z-index: 5; min-width: 220px; padding: 12px; background: var(--color-surface); border: 1px solid var(--color-border-strong); border-radius: var(--radius-4xl); box-shadow: 0 12px 32px var(--color-shadow); }
-.mobile-nav-panel a { display: block; color: var(--color-ink); padding: 10px 12px; text-decoration: none; }
-.mobile-nav-panel .theme-switch { margin-top: 10px; }
-.model-logo { display: grid; place-items: center; width: 190px; padding: 20px; margin-top: 24px; border-radius: 14px; background: #161a1d; }
-.model-logo img { display: block; width: 100%; height: auto; }
-.footer a { color: inherit; text-decoration: none; }
-.footer-social { display: flex; flex-wrap: wrap; gap: 12px; }
-@media (max-width: 900px) { .mobile-nav { display: block; } .menu { display: none; } }
+/* One 980px column on a plain ground: no shell, no border, no rounded container. */
+.wrap{width:min(68vw, 980px);max-width:calc(100% - 40px);margin-inline:auto}
+
+/* Header. Sticky, and it stays put on the way down. The plate is a pseudo-element
+   across the viewport so the bar bleeds edge to edge while its content holds the
+   column. 30px -> 13px is the live shrink, past 140px of scroll. */
+.top{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:var(--space-5);padding:30px 0;transition:padding .24s ease}
+.top::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--studio-page);border-bottom:1px solid transparent;transition:border-color var(--dur-hover) var(--ease-out)}
+.top[data-stuck]{padding:13px 0}
+.top[data-stuck]::before{border-bottom-color:var(--hairline)}
+.brand{font-size:var(--text-base);font-weight:600;letter-spacing:var(--tracking-display);text-decoration:none}
+.links{display:flex;align-items:center;gap:var(--space-6);font-size:var(--text-sm)}
+.links a{text-decoration:none;color:var(--muted-foreground);transition:color var(--dur-hover) var(--ease-out)}
+.links a:hover{color:var(--foreground)}
+.top-actions{display:flex;align-items:center;gap:var(--space-3)}
+
+.skip-link{position:absolute;left:var(--space-4);top:-60px;z-index:10;padding:var(--space-2) var(--space-4);background:var(--primary);color:var(--primary-foreground);border-radius:var(--radius-xl);text-decoration:none;transition:top var(--dur-hover) var(--ease-out)}
+.skip-link:focus{top:var(--space-4)}
+
+/* Hero: left-aligned like every other block, on the same 680px measure. */
+.hero{padding:var(--space-24) 0}
+.hero-content{max-width:680px}
+.hero h1{font-size:var(--text-hero);line-height:var(--leading-tight)}
+.hero p{margin-top:var(--space-6);font-size:var(--text-lg);line-height:var(--leading-relaxed);color:var(--studio-muted)}
+.buttons{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-8)}
+
+/* Section changes are carried by the grounds, not by rules. */
+.section{padding:var(--space-24) 0}
+.section-head{max-width:680px;margin-bottom:var(--space-8)}
+.section-head h2{font-size:var(--text-section)}
+.section-head p{margin-top:12px;max-width:680px;font-size:var(--text-desc);line-height:var(--leading-relaxed);color:var(--studio-muted)}
+#work .section-head h2,#projects .section-head h2{font-size:var(--text-index)}
+#work .section-head p,#projects .section-head p{line-height:1.48}
+.grid{display:grid;grid-template-columns:1fr;gap:25px;align-items:start}
+
+/* Model & Matter and contact are section grounds, not cards: the colour runs edge to
+   edge and the content stays on the column, the way the live site does it. */
+#model,#contact,#practice,#together{position:relative}
+#practice::before{background:var(--studio-band)}
+#together::before{background:var(--studio-tint)}
+#model::before,#contact::before{background:var(--studio-feature)}
+#model::before,#contact::before,#practice::before,#together::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw)}
+.feature{color:var(--studio-feature-ink)}
+.feature h2{font-size:var(--text-feature)}
+.feature p{color:var(--studio-feature-muted)}
+#model .feature{display:grid;grid-template-columns:minmax(180px,.72fr) minmax(0,1.8fr);gap:clamp(42px,7vw,92px);align-items:center}
+#model .feature>div{min-width:0;max-width:660px}
+#model .feature h2{margin:0 0 23px;max-width:19ch;font-size:var(--text-feature);line-height:1.12}
+#model .feature p{max-width:590px;margin:0;font-size:16px;line-height:1.65}
+#model .feature p+p{margin-top:15px}
+#model .feature strong{color:var(--studio-feature-ink);font-weight:550}
+#model .feature .feature-kicker{margin:0 0 18px;font-size:13px;line-height:1.4;color:var(--studio-feature-accent)}
+.model-logo{width:260px;max-width:100%}
+.model-logo img{display:block;width:100%;height:auto}
+#contact .feature{display:block}
+#contact .feature h2{margin:0 0 var(--space-6);max-width:17ch;font-size:var(--text-hero);line-height:var(--leading-tight)}
+#contact .feature>div>p{max-width:680px;margin:0}
+#contact .feature>div>p:nth-of-type(1){font-size:18px;line-height:1.6}
+#contact .feature>div>p:nth-of-type(2){margin-top:14px;font-size:16px}
+.contact-place{margin-top:var(--space-5);font-size:var(--text-xs);line-height:1.5}
+
+/* Practice areas and the working-together modes are ruled rows on their band. */
+.smallcards{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3)}
+.smallcard h3{margin:0;font-size:var(--text-subhead)}
+.smallcard p{color:var(--studio-muted);font-size:15px;line-height:1.62}
+#practice .smallcards{display:block;margin-top:var(--space-8)}
+#practice .smallcard{display:grid;grid-template-columns:42px minmax(0,.8fr) minmax(0,1.2fr);gap:var(--space-6);align-items:start;padding:26px 0;border-top:1px solid var(--studio-line)}
+#practice .smallcard:last-child{border-bottom:1px solid var(--studio-line)}
+#practice .smallcard p{margin:0}
+#together .smallcards{gap:25px;margin-top:55px}
+#together .smallcard{padding:19px 0 0;border-top:1px solid var(--studio-line)}
+#together .smallcard p{margin-top:12px}
+
+.practice-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--radius-xl);background:var(--surface-strong);margin-bottom:var(--space-6)}
+.practice-icon span{display:block;width:20px;height:20px;background:currentColor;mask-size:contain;mask-repeat:no-repeat;mask-position:center}
+.practice-icon[data-treatment="bare"]{width:auto;height:auto;margin:0;background:none;color:var(--studio-accent)}
+.practice-icon[data-treatment="bare"] span{width:27px;height:27px}
+.practice-icon[data-kind="products"] span{mask-image:url("/assets/icons/layout-filled.svg")}
+.practice-icon[data-kind="technology"] span{mask-image:url("/assets/icons/bulb-filled.svg")}
+.practice-icon[data-kind="brands"] span{mask-image:url("/assets/icons/palette-filled.svg")}
+
+/* About is one DOM order on every tier: heading, portrait, body. Desktop puts the
+   portrait in the second column and spans it across both rows. */
+.about{display:grid;grid-template-columns:1.15fr .7fr;gap:70px}
+.about h2{font-size:var(--text-feature)}
+.about p{margin-top:var(--space-4);font-size:17px;line-height:1.66;color:var(--studio-muted)}
+.about p a{color:var(--studio-accent)}
+.about img{width:100%;height:auto;object-fit:contain;border-radius:4px;background:var(--studio-band)}
+
+.footer{display:flex;justify-content:space-between;gap:var(--space-4);padding:var(--space-8) 0;border-top:1px solid var(--hairline);color:var(--studio-muted);font-size:var(--text-sm)}
+.footer a{color:inherit;text-decoration:none;transition:color var(--dur-hover) var(--ease-out)}
+.footer a:hover{color:var(--foreground);text-decoration:underline;text-underline-offset:4px}
+.footer-social{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.footer-social i{font-style:normal;opacity:.6}
+
+/* Appearance switcher: one 40px-ish track of 32px segments on the control radius. */
+.icon-theme{display:flex;gap:2px;padding:3px;background:var(--surface-strong);border:1px solid var(--hairline);border-radius:var(--radius-xl)}
+.icon-theme button{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:var(--radius-lg);background:transparent;color:var(--muted-foreground);transition:background var(--dur-hover) var(--ease-out),color var(--dur-hover) var(--ease-out)}
+.icon-theme button span{display:block;width:17px;height:17px;background:currentColor;mask-size:contain;mask-repeat:no-repeat;mask-position:center}
+.it-system span{mask-image:url("/assets/icons/device-desktop-filled.svg")}
+.it-light span{mask-image:url("/assets/icons/sun-filled.svg")}
+.it-dark span{mask-image:url("/assets/icons/moon-filled.svg")}
+.icon-theme[data-active="system"] .it-system,.icon-theme[data-active="light"] .it-light,.icon-theme[data-active="dark"] .it-dark{color:var(--foreground);background:var(--card);box-shadow:0 1px 2px color-mix(in oklab, var(--black) 10%, transparent)}
+
+/* Button, taken to the studio contract: 40px tall on the 12px radius, the pill dropped,
+   and a secondary tone lit enough to separate from the page. Blank keeps its own values
+   in /assets/blank.css; the site restates the two props it settled on. */
+.btn{height:40px;border-radius:var(--radius-xl);letter-spacing:-.01em}
+.btn[data-tone="secondary"]{background:var(--surface-strong);border-color:var(--line-strong);color:var(--foreground)}
+.btn[data-tone="secondary"]:hover{background:var(--surface-hover)}
+.btn[data-size="sm"]{height:32px;padding:0 var(--space-3);border-radius:var(--radius-xl);font-size:var(--text-xs)}
+
+/* Light action on the dark ground. The hover mixes toward the band rather than
+   lifting to a surface colour, so it reads the same in both themes. */
+.inverse-button{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 var(--space-4);border:1px solid transparent;border-radius:var(--radius-xl);background:var(--studio-feature-ink);color:var(--studio-feature);text-decoration:none;font-size:var(--text-sm);font-weight:500;letter-spacing:-.01em;line-height:1;transition:background var(--dur-hover) var(--ease-out),transform var(--dur-hover) var(--ease-spring)}
+.inverse-button:hover{background:color-mix(in oklab, var(--studio-feature-ink) 85%, var(--studio-feature))}
+.inverse-button:active{transform:var(--press)}
+
+/* Back to top: the live site's slot, outside the right edge of the column, riding up
+   over the footer instead of covering it. */
+.to-top{position:fixed;z-index:30;right:max(18px,calc((100vw - min(68vw, 980px))/2 - 84px));bottom:22px;display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card);color:var(--foreground);box-shadow:0 1px 2px color-mix(in oklab, var(--black) 10%, transparent),0 4px 18px color-mix(in oklab, var(--black) 8%, transparent);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity var(--dur-panel) var(--ease-out),transform var(--dur-panel) var(--ease-out),visibility var(--dur-panel) var(--ease-out),background var(--dur-hover) var(--ease-out)}
+.to-top svg{width:19px;height:19px;display:block}
+.to-top[data-show]{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--surface-strong)}
+.to-top:active{transform:var(--press)}
+
+/* Mobile navigation. One sheet, 12px under the trigger and flush to its right edge, so
+   it stays inside the column on a phone. Every row is a 40px control. */
+.menu{display:none;position:relative}
+.menu>summary{list-style:none;cursor:pointer}
+.menu>summary::-webkit-details-marker{display:none}
+.menu[open] .menu-panel{animation:panel-in var(--dur-menu) var(--ease-out) both}
+@keyframes panel-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.menu-panel{position:absolute;right:0;top:calc(100% + var(--space-3));z-index:5;min-width:220px;padding:var(--space-3);background:var(--studio-popover);border-radius:var(--radius-2xl);box-shadow:inset 0 0 0 1px var(--studio-line),0 12px 32px color-mix(in oklab, var(--black) 10%, transparent)}
+.menu-panel a{display:flex;align-items:center;min-height:40px;padding:0 var(--space-3);border-radius:var(--radius-lg);color:var(--foreground);font-size:var(--text-base);font-weight:500;text-decoration:none;transition:background var(--dur-menu) var(--ease-out)}
+.menu-panel a:hover{background:var(--surface-hover)}
+
+/* Deferred projects */
+.more-projects{margin-top:var(--space-5)}
+.more-projects>summary{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 var(--space-4);border:1px solid var(--line-strong);border-radius:var(--radius-xl);background:var(--surface-strong);color:var(--foreground);font-size:var(--text-sm);font-weight:500;line-height:1;list-style:none;cursor:pointer;transition:background var(--dur-hover) var(--ease-out),transform var(--dur-hover) var(--ease-spring)}
+.more-projects>summary::-webkit-details-marker{display:none}
+.more-projects>summary:hover{background:var(--surface-hover)}
+.more-projects>summary:active{transform:var(--press)}
+.more-projects .less-label{display:none}
+.more-projects[open]{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-5)}
+.more-projects[open]>summary{order:2}
+.more-projects[open]::details-content{width:100%;align-self:stretch}
+.more-projects[open] .grid{width:100%;order:1}
+.more-projects[open] .more-label{display:none}
+.more-projects[open] .less-label{display:inline}
+
+/* --- Project card. --project is the work's own colour, not a system role. ---------
+   Geometry is the live site's: 360px tall on the split, 485px stacked, 25px between
+   cards. Copy stays white on every project ground except the yellow one. */
+.gc{--project:var(--studio-feature);position:relative;isolation:isolate;overflow:hidden;border-radius:var(--radius-lg);background:var(--project);color:var(--white);box-shadow:0 1px 2px color-mix(in oklab, var(--black) 6%, transparent);transform:translateZ(0);transition:transform var(--dur-lift) var(--lift),box-shadow var(--dur-lift) var(--lift)}
+.gc:hover,.gc:focus-within{z-index:2;transform:translateY(-5px) scale(1.008);box-shadow:0 18px 42px color-mix(in oklab, var(--black) 20%, transparent)}
+.gc[data-palette="sus"]{--project:#2e6f5b}
+.gc[data-palette="wpp"]{--project:#ffff43;color:#243b83}
+.gc[data-palette="we"]{--project:#4747d6}
+.gc[data-palette="zep"]{--project:#1a37a6}
+.gc[data-palette="trans"]{--project:#00303f}
+.gc[data-palette="fair"]{--project:#00b351}
+.gc[data-palette="eze"]{--project:#1269da}
+.gc[data-palette="black"]{--project:#23272c}
+.gc[data-palette="earth"]{--project:#5c4633}
+.gc[data-palette="plum"]{--project:#544062}
+.gc[data-palette="red"]{--project:#701b24}
+.gc[data-palette="teal"]{--project:#244b4b}
+.gc summary{display:block;cursor:pointer;list-style:none}
+.gc summary::-webkit-details-marker{display:none}
+/* An outer ring would be clipped by the card's own overflow, so focus is inset. */
+.gc summary:focus-visible{box-shadow:inset 0 0 0 3px color-mix(in oklab, currentColor 45%, transparent)}
+/* Stacked is the base: the art leaves the flow and the copy rides up into its faded
+   tail, which is what holds the live mobile card near 485px. */
+.gc-preview{position:relative;isolation:isolate;min-height:485px}
+.gc-visual{position:absolute;inset:0 0 auto 0;overflow:hidden;height:320px}
+/* The art sits slightly oversized and dissolves into the card colour, then keeps moving
+   under the cursor on a slower clock than the card lift. */
+.gc-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:.98;transform:scale(1.015);mask-image:linear-gradient(180deg, var(--black) 45%, color-mix(in oklab, var(--black) 86%, transparent) 64%, transparent 100%);-webkit-mask-image:linear-gradient(180deg, var(--black) 45%, color-mix(in oklab, var(--black) 86%, transparent) 64%, transparent 100%);transition:transform .75s var(--lift),filter .5s var(--ease-out)}
+.gc:hover .gc-visual img,.gc:focus-within .gc-visual img{transform:scale(1.055);filter:saturate(1.06)}
+.gc-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg, transparent 0%, color-mix(in oklab, var(--black) 4%, transparent) 37%, var(--project) 68%);opacity:.98}
+.gc-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;min-height:485px;padding:249px 22px 23px}
+.gc-meta{display:flex;flex-wrap:wrap;gap:7px 13px;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:.025em;opacity:.78}
+.gc-meta span+span::before{content:"\b7";margin-right:13px}
+.gc h3{margin-top:15px;font-size:clamp(30px,4.1vw,43px);font-weight:500;line-height:1.04;letter-spacing:-.025em}
+.gc-copy p{margin-top:10px;font-size:14px;line-height:1.55;max-width:34em}
+/* The role belongs to the resting card, not the panel, so the panel drops its copy. */
+.gc-role{display:block;margin-top:9px;font-size:12px;line-height:1.6;color:color-mix(in oklab, currentColor 72%, transparent)}
+.gc-role:empty{display:none}
+.gc:has(.gc-role:not(:empty)) .gc-details>p:first-child{display:none}
+.gc-action{display:inline-flex;align-items:center;width:max-content;margin-top:auto;padding-top:13px;border-bottom:1px solid color-mix(in oklab, currentColor 72%, transparent);font-size:12px;font-weight:500;line-height:1.5;transition:border-color var(--dur-hover) var(--ease-out)}
+.gc:hover .gc-action,.gc:focus-within .gc-action{border-bottom-color:currentColor}
+.gc-action .show-less{display:none}
+.gc details[open] .show-more{display:none}
+.gc details[open] .show-less{display:inline}
+/* The live accordion: the panel opens on a row interpolation and the copy drops in
+   behind it. height:auto only interpolates because of interpolate-size on :root. */
+.gc details::details-content{height:0;overflow:hidden;opacity:0;content-visibility:hidden;border-top:1px solid transparent;transition:height var(--dur-accordion) var(--lift),opacity var(--dur-reveal) var(--ease-out),border-color .25s var(--ease-out),content-visibility var(--dur-accordion) allow-discrete}
+.gc details[open]::details-content{height:auto;opacity:1;content-visibility:visible;border-top-color:color-mix(in oklab, currentColor 24%, transparent)}
+.gc details[open] .gc-details{animation:details-drop .34s var(--lift) both}
+@keyframes details-drop{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+.gc-details{padding:16px 22px 24px;font-size:14px;line-height:1.7;color:color-mix(in oklab, currentColor 92%, transparent)}
+.gc-details p{margin:0 0 14px;max-width:95ch}
+.gc-details p a{display:inline;margin:0;text-underline-offset:3px}
+.gc-details>a{display:inline-block;margin:3px var(--space-4) 0 0;text-underline-offset:4px}
+
+/* Reveal once on the way down, then stop watching. 14px for text, 20px and a hair of
+   scale for imagery. */
+.has-reveal .scroll-reveal{opacity:0;transform:translateY(14px);transition:opacity var(--dur-reveal) var(--ease-out),transform var(--dur-rise) var(--ease-out);transition-delay:var(--reveal-delay,0ms)}
+.has-reveal .scroll-reveal.reveal-visual{transform:translateY(20px) scale(.985)}
+.has-reveal .scroll-reveal.is-visible{opacity:1;transform:none}
+.has-reveal .gc-copy.scroll-reveal{--reveal-delay:100ms}
+.has-reveal .section-head p.scroll-reveal,.has-reveal .hero p.scroll-reveal{--reveal-delay:80ms}
+
+/* The split card: 681px is where the live site flips to it, so the card runs on its own
+   breakpoint while the page shell keeps 900 for the nav. */
+@media(min-width:681px){
+  .gc-preview{min-height:360px}
+  .gc-visual{inset:0 52% 0 0;height:360px}
+  .gc-visual img{mask-image:linear-gradient(90deg, var(--black) 42%, color-mix(in oklab, var(--black) 72%, transparent) 63%, transparent 100%);-webkit-mask-image:linear-gradient(90deg, var(--black) 42%, color-mix(in oklab, var(--black) 72%, transparent) 63%, transparent 100%)}
+  .gc-shade{background:linear-gradient(90deg, transparent 26%, var(--project) 56%)}
+  .gc-copy{width:54%;margin-left:auto;min-height:360px;padding:36px 38px 31px 20px}
+  .gc h3{margin-top:23px}
+  .gc-copy p{margin-top:15px;font-size:15px}
+  .gc-role{margin-top:14px}
+  .gc-action{padding-top:24px}
+  .gc-details{padding:18px 38px 28px}
+  /* Alternating cards mirror the split, the way the build mirrors it. */
+  .grid>article.gc:nth-child(even) .gc-visual{inset:0 0 0 52%}
+  .grid>article.gc:nth-child(even) .gc-visual img{mask-image:linear-gradient(270deg, var(--black) 42%, color-mix(in oklab, var(--black) 72%, transparent) 63%, transparent 100%);-webkit-mask-image:linear-gradient(270deg, var(--black) 42%, color-mix(in oklab, var(--black) 72%, transparent) 63%, transparent 100%)}
+  .grid>article.gc:nth-child(even) .gc-shade{background:linear-gradient(270deg, transparent 26%, var(--project) 56%)}
+  .grid>article.gc:nth-child(even) .gc-copy{margin-left:0;margin-right:auto;padding:36px 20px 31px 38px}
+  .about{row-gap:0}
+  .about h2{grid-column:1;grid-row:1}
+  .about>div{grid-column:1;grid-row:2}
+  .about img{grid-column:2;grid-row:1/span 2;align-self:start}
+}
+
+/* Below 900 the page shell switches to the menu and one column, and the 96px rhythm
+   drops to 64. The appearance track shows the one look you are not already in. */
+@media(max-width:900px){
+  .wrap{width:min(80vw, 980px)}
+  .top{padding:17px 0}
+  .top[data-stuck]{padding:12px 0}
+  .top-actions{margin-left:auto}
+  .links{display:none}
+  .menu{display:block}
+  .hero,.section{padding:var(--space-16) 0}
+  .model-logo{margin-top:0}
+  #model .feature{grid-template-columns:1fr;gap:var(--space-6)}
+  #practice .smallcards,#together .smallcards{grid-template-columns:1fr}
+  #practice .smallcard{grid-template-columns:32px 1fr;gap:14px}
+  #practice .smallcard p{grid-column:2}
+  #together .smallcards{gap:var(--space-8)}
+  .about{grid-template-columns:1fr;gap:var(--space-6)}
+  .about h2,.about>div,.about img{grid-column:1;grid-row:auto}
+  .about h2{order:0}
+  .about img{order:1;max-width:280px}
+  .about>div{order:2}
+  .to-top{right:18px}
+  .icon-theme .it-system{display:none}
+  .icon-theme[data-resolved="light"] .it-light,.icon-theme[data-resolved="dark"] .it-dark{display:none}
+}
+
+/* The heading scale steps down together below 680, and the stacked card loses its
+   left-right split. */
+@media(max-width:680px){
+  .hero h1,#contact .feature h2{font-size:36px}
+  #practice .section-head h2,#together .section-head h2{font-size:32px}
+  #model .feature h2,.about h2{font-size:30px}
+  .grid{gap:19px}
+  .gc{border-radius:6px}
+  .gc h3{font-size:34px}
+  .gc-details{font-size:13px}
+  .grid>article.gc:nth-child(even) .gc-visual{inset:0 0 auto 0}
+  .grid>article.gc:nth-child(even) .gc-visual img{mask-image:linear-gradient(180deg, var(--black) 45%, color-mix(in oklab, var(--black) 86%, transparent) 64%, transparent 100%);-webkit-mask-image:linear-gradient(180deg, var(--black) 45%, color-mix(in oklab, var(--black) 86%, transparent) 64%, transparent 100%)}
+  .grid>article.gc:nth-child(even) .gc-shade{background:linear-gradient(180deg, transparent 0%, color-mix(in oklab, var(--black) 4%, transparent) 37%, var(--project) 68%)}
+  .grid>article.gc:nth-child(even) .gc-copy{margin-right:0;padding:249px 22px 23px}
+}
+@media(max-width:600px){
+  .wrap{width:calc(100% - 36px);max-width:none}
+  .hero,.section{padding:var(--space-10) 0}
+  .footer{flex-direction:column-reverse;padding:var(--space-6)}
+}
+/* Under 420 the live card grows a taller head so the summary keeps two lines of air
+   above the fold of the art. */
+@media(max-width:420px){
+  .gc-preview,.gc-copy{min-height:520px}
+  .gc-copy{padding-top:260px}
+  .gc-meta{font-size:10px}
+  .gc-copy p{max-width:30em}
+  .gc-action{padding-top:10px}
+}
