@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /old/
+Disallow: /2/
+Disallow: /archive/
 
 Sitemap: https://studio.tomiabe.com/sitemap.xml

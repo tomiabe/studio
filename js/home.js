@@ -1,18 +1,37 @@
 (() => {
-  const storageKey = "studio-v2-theme";
+  const storageKey = "studio-theme-preference";
+  // The pages still on the previous design read a short-lived override from this
+  // key, so an explicit choice is mirrored there rather than forgotten.
+  const legacyKey = "studio-reel-theme-override";
   const media = window.matchMedia("(prefers-color-scheme: dark)");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const themes = document.querySelectorAll(".icon-theme");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
   const choices = ["system", "light", "dark"];
-  let preference = "system";
-  try {
-    const stored = localStorage.getItem(storageKey);
-    if (choices.includes(stored)) preference = stored;
-  } catch (_) {}
+
+  function readPreference() {
+    try {
+      const stored = localStorage.getItem(storageKey);
+      if (choices.includes(stored)) return stored;
+      const legacy = JSON.parse(localStorage.getItem(legacyKey));
+      if (legacy && legacy.expires > Date.now() && choices.includes(legacy.theme)) return legacy.theme;
+    } catch (_) {}
+    return "system";
+  }
+  function persist(preference) {
+    try {
+      localStorage.setItem(storageKey, preference);
+      if (preference === "system") localStorage.removeItem(legacyKey);
+      else localStorage.setItem(legacyKey, JSON.stringify({ theme: preference, expires: Date.now() + 30 * 864e5 }));
+    } catch (_) {}
+  }
+
+  let preference = readPreference();
 
   function apply() {
     const dark = preference === "dark" || (preference === "system" && media.matches);
     document.documentElement.dataset.theme = dark ? "dark" : "light";
+    if (themeColor) themeColor.setAttribute("content", dark ? "#131515" : "#fffafb");
     themes.forEach((theme) => {
       theme.dataset.active = preference;
       // Mobile shows one button, so it needs to know which look is already on.
@@ -31,7 +50,7 @@
     const button = event.target.closest("button[data-theme]");
     if (!button) return;
     preference = button.dataset.theme;
-    try { localStorage.setItem(storageKey, preference); } catch (_) {}
+    persist(preference);
     apply();
   }));
   media.addEventListener("change", () => { if (preference === "system") apply(); });
@@ -39,6 +58,10 @@
   document.querySelectorAll(".menu-panel a").forEach((link) => {
     link.addEventListener("click", () => { link.closest(".menu").open = false; });
   });
+
+  const lenis = window.Lenis && !reduce.matches
+    ? new window.Lenis({ autoRaf: true, anchors: { offset: -56 }, duration: 1.05 })
+    : null;
 
   const header = document.querySelector(".top");
   const topButton = document.querySelector(".to-top");
@@ -67,7 +90,8 @@
 
   if (topButton) {
     topButton.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: reduce.matches ? "auto" : "smooth" });
+      if (lenis) lenis.scrollTo(0, { immediate: reduce.matches });
+      else window.scrollTo({ top: 0, behavior: reduce.matches ? "auto" : "smooth" });
     });
   }
 
