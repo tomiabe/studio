@@ -8,9 +8,9 @@
 .pagehead .intro{margin-top:var(--space-5);max-width:60ch;font-size:var(--text-lg);line-height:var(--leading-relaxed);color:var(--studio-muted)}
 
 /* A year is a spine rather than a section header, so it sits a step below the
-   card titles and stays pinned under the shrunk header bar. */
+   card titles and scrolls with its own group. */
 .yeargroup{padding-bottom:80px}
-.year-head{position:sticky;top:70px;z-index:20;display:flex;align-items:baseline;gap:var(--space-4);padding-bottom:var(--space-4);background:var(--studio-page)}
+.year-head{display:flex;align-items:baseline;gap:var(--space-4);padding-bottom:var(--space-4)}
 .year-head h2{font-size:var(--text-2xl);font-variant-numeric:tabular-nums}
 .year-head .rule{flex:1;height:1px;background:var(--hairline)}
 .year-head .count{font-size:var(--text-sm);color:var(--studio-muted)}

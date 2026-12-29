@@ -22,17 +22,38 @@ const card = (e) => `<article class="gc" data-palette="${e.palette}" data-varian
 ${e.details}</div></details></article>`;
 
 const grid = (list) => list.map(card).join("\n");
-const onHome = (kind) => entries.filter((e) => e.kind === kind && e.home && !e.homeHidden);
+
+// The home page keeps a section to fifteen entries and shows ten of them, folding
+// the rest behind a disclosure. The archive link rides along inside that disclosure,
+// so it only appears once the visitor has opened it, and it is named after the
+// section it belongs to. Each disclosure carries an id so a return trip can reopen it.
+const CAP = 10;
+const MAX = 15;
+const sectionBlock = (kind, noun) => {
+  const list = entries.filter((e) => e.kind === kind && e.home).slice(0, MAX);
+  let out = `<div class="grid">\n${grid(list.slice(0, CAP))}\n</div>`;
+  const rest = list.slice(CAP);
+  if (rest.length) {
+    out += `\n<details class="more-projects" id="more-${noun}">
+<summary><span class="more-label">Show more ${noun}</span><span class="less-label">Show less ${noun}</span></summary>
+<div class="grid">
+${grid(rest)}
+</div>
+<a class="btn" href="/all" data-tone="primary" data-size="md"><span>See all ${noun}</span></a>
+</details>`;
+  }
+  return out;
+};
+
 const regions = {
-  work: grid(onHome("work")),
-  projects: grid(onHome("project")),
-  "more-projects": grid(entries.filter((e) => e.kind === "project" && e.homeHidden)),
+  work: sectionBlock("work", "work"),
+  projects: sectionBlock("project", "projects"),
 };
 
 let home = readFileSync("index.html", "utf8");
 for (const [name, content] of Object.entries(regions)) {
-  const open = `<!-- cards:begin ${name} -->`;
-  const close = `<!-- cards:end ${name} -->`;
+  const open = `<!-- section:begin ${name} -->`;
+  const close = `<!-- section:end ${name} -->`;
   const pattern = new RegExp(`${open}\\n?[\\s\\S]*?${close}`);
   if (!pattern.test(home)) throw new Error(`missing region ${name}`);
   home = home.replace(pattern, `${open}\n${content}\n${close}`);
@@ -115,7 +136,7 @@ ${theme}
 <header class="top"><a class="brand" href="/">Tomi Abe Studio</a>
 <nav class="links">${links}</nav>
 <div class="top-actions">
-${appearance}</div>
+${appearance}
 <details class="menu">
 <summary class="btn" data-tone="secondary"><span>Menu</span></summary>
 <nav class="menu-panel" aria-label="Site">${links}</nav></details></header>
