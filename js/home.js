@@ -59,6 +59,41 @@
     link.addEventListener("click", () => { link.closest(".menu").open = false; });
   });
 
+  const handoffKey = "studio-return-handoff";
+  const handoffAge = 10 * 60 * 1000;
+
+  // Card links into a case study leave a note about where the visitor stood: the
+  // page, the scroll spot and any disclosure they had opened. A case study reads it
+  // to decide whether going back is possible, and the page reads it again on arrival.
+  // It lives in sessionStorage, so it follows this tab and never moves another.
+  function saveHandoff() {
+    try {
+      const open = Array.from(document.querySelectorAll("details[open]"))
+        .map((details) => details.id).filter(Boolean);
+      sessionStorage.setItem(handoffKey, JSON.stringify({
+        path: location.pathname, y: window.scrollY, open, at: Date.now(),
+      }));
+    } catch (_) {}
+  }
+  function readHandoff() {
+    try {
+      const rec = JSON.parse(sessionStorage.getItem(handoffKey));
+      if (!rec || rec.path !== location.pathname || Date.now() - rec.at > handoffAge) return null;
+      sessionStorage.removeItem(handoffKey);
+      return rec;
+    } catch (_) { return null; }
+  }
+
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest ? event.target.closest("a[href]") : null;
+    if (!link || !link.closest(".gc")) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === "_blank") return;
+    try {
+      if (new URL(link.href).origin !== location.origin) return;
+    } catch (_) { return; }
+    saveHandoff();
+  });
+
   const lenis = window.Lenis && !reduce.matches
     ? new window.Lenis({ autoRaf: true, anchors: { offset: -56 }, duration: 1.05 })
     : null;
@@ -112,6 +147,16 @@
       });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     targets.forEach((target) => observer.observe(target));
+  }
+
+  const returning = readHandoff();
+  if (returning) {
+    returning.open.forEach((id) => {
+      const details = document.getElementById(id);
+      if (details && details.tagName === "DETAILS") details.open = true;
+    });
+    if (lenis) lenis.scrollTo(returning.y, { immediate: true });
+    else window.scrollTo(0, returning.y);
   }
 
   onScroll();
