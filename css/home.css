@@ -198,6 +198,8 @@ a{color:inherit}
 .menu-panel a:hover{background:var(--surface-hover)}
 
 /* Deferred projects */
+.section-actions{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--space-4);margin-top:var(--space-5)}
+.section-actions>.more-projects{margin-top:0}
 .more-projects{margin-top:var(--space-5)}
 .more-projects>summary{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 var(--space-4);border:1px solid var(--line-strong);border-radius:var(--radius-xl);background:var(--surface-strong);color:var(--foreground);font-size:var(--text-sm);font-weight:500;line-height:1;list-style:none;cursor:pointer;transition:background var(--dur-hover) var(--ease-out),transform var(--dur-hover) var(--ease-spring)}
 .more-projects>summary::-webkit-details-marker{display:none}
@@ -218,6 +220,7 @@ a{color:inherit}
 .gc:hover,.gc:focus-within{z-index:2;transform:translateY(-5px) scale(1.008);box-shadow:0 18px 42px color-mix(in oklab, var(--black) 20%, transparent)}
 .gc[data-palette="sus"]{--project:#2e6f5b}
 .gc[data-palette="wpp"]{--project:#ffff43;color:#243b83}
+.gc[data-palette="ffcc"]{--project:#ffc324;color:#1b1505}
 .gc[data-palette="we"]{--project:#4747d6}
 .gc[data-palette="zep"]{--project:#1a37a6}
 .gc[data-palette="trans"]{--project:#00303f}
