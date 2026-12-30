@@ -97,11 +97,11 @@ a{color:inherit}
 
 /* Model & Matter and contact are section grounds, not cards: the colour runs edge to
    edge and the content stays on the column, the way the live site does it. */
-#model,#contact,#practice,#together{position:relative}
-#practice::before{background:var(--studio-band)}
+#model,#contact,#practice,#together,#speaking{position:relative}
+#speaking::before,#practice::before{background:var(--studio-band)}
 #together::before{background:var(--studio-tint)}
 #model::before,#contact::before{background:var(--studio-feature)}
-#model::before,#contact::before,#practice::before,#together::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw)}
+#model::before,#contact::before,#practice::before,#together::before,#speaking::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw)}
 .feature{color:var(--studio-feature-ink)}
 .feature h2{font-size:var(--text-feature)}
 .feature p{color:var(--studio-feature-muted)}
@@ -140,6 +140,20 @@ a{color:inherit}
 .practice-icon[data-kind="products"] span{mask-image:url("/assets/icons/layout-filled.svg")}
 .practice-icon[data-kind="technology"] span{mask-image:url("/assets/icons/bulb-filled.svg")}
 .practice-icon[data-kind="brands"] span{mask-image:url("/assets/icons/palette-filled.svg")}
+
+/* Speaking puts the active mentorship on a tinted feature row, then rules the rest into
+   two columns so the band stays shorter than a single column list would. */
+.engagement-meta{display:flex;flex-wrap:wrap;gap:7px 13px;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:.025em;color:var(--studio-muted)}
+.engagement-meta span+span::before{content:"\00b7";margin-right:13px}
+.engage-feature{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-8);align-items:center;padding:var(--space-10) 0;margin-bottom:var(--space-8)}
+.engage-feature::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--studio-tint)}
+.engage-feature>div{min-width:0}
+.engage-feature h3{margin-top:var(--space-3);font-size:var(--text-subhead)}
+.engage-feature p{margin-top:var(--space-2);max-width:66ch;font-size:var(--text-desc);line-height:var(--leading-normal);color:var(--studio-muted)}
+.engagements{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-12);border-bottom:1px solid var(--studio-line)}
+.engagement{padding:26px 0;border-top:1px solid var(--studio-line)}
+.engagement h3{margin-top:var(--space-3);font-size:var(--text-subhead)}
+.engagement p{margin-top:var(--space-2);max-width:46ch;font-size:var(--text-desc);line-height:var(--leading-normal);color:var(--studio-muted)}
 
 /* About is one DOM order on every tier: heading, portrait, body. Desktop puts the
    portrait in the second column and spans it across both rows. */
@@ -324,6 +338,8 @@ a{color:inherit}
   .model-logo{margin-top:0}
   #model .feature{grid-template-columns:1fr;gap:var(--space-6)}
   #practice .smallcards,#together .smallcards{grid-template-columns:1fr}
+  .engage-feature{grid-template-columns:1fr;align-items:start;justify-items:start;gap:var(--space-6)}
+  .engagements{grid-template-columns:1fr}
   #practice .smallcard{grid-template-columns:32px 1fr;gap:14px}
   #practice .smallcard p{grid-column:2}
   #together .smallcards{gap:var(--space-8)}
@@ -341,7 +357,7 @@ a{color:inherit}
    left-right split. */
 @media(max-width:680px){
   .hero h1,#contact .feature h2{font-size:36px}
-  #practice .section-head h2,#together .section-head h2{font-size:32px}
+  #practice .section-head h2,#together .section-head h2,#speaking .section-head h2{font-size:32px}
   #model .feature h2,.about h2{font-size:30px}
   .grid{gap:19px}
   .gc{border-radius:6px}

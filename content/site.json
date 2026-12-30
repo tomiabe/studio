@@ -108,44 +108,44 @@
     "body": "Tomi is a strategic creative and digital leader working across design, technology, media, research, and implementation. Over the past decade, he has worked with early-stage ventures, growth-stage companies, YC-backed startups, established institutions, and impact-driven organizations across emerging and established markets.\n\nThe range is intentional. Complex problems rarely arrive in one discipline, so the practice is built to connect strategy, product, brand, content, data, and code into systems people can understand, use, and carry forward.\n\nWith foundations in computer science, design, and creative technology, Tomi works across the full arc of a problem, from direction and framing through to execution and launch. Alongside client work, he speaks, trains, and mentors on emerging technology, systems thinking, creative practice, and responsible innovation."
   },
   "publicEngagements": {
-    "title": "Speaking, workshops and mentorship.",
-    "description": "Tomi shares practical knowledge through talks, workshops, panels, training, and mentorship for people and teams working through change.",
+    "title": "Speaking, workshops and mentorship",
+    "description": "Talks, panels, workshops and training on the intersection of design, creative technology, artificial intelligence and entrepreneurship, given to creative professionals, corporate teams and industry leaders since 2020.",
     "items": [
       {
         "title": "MentorCruise",
         "year": "Since 2022",
-        "role": "Mentor",
-        "description": "Ongoing global mentorship for designers moving toward senior and leadership roles.",
+        "role": "Product & Design Mentor",
+        "description": "Nearly five years of one to one mentorship for product designers and digital professionals across international markets, covering UX and product design, technical workflows, portfolio development and career progression.\n\nEach plan is built around individual goals, pairing practical design critique with the decisions, communication and new tools that come with the work. Selected sessions are published in the MentorCruise Meet the Mentor interview series.",
         "icon": "graduation-cap",
         "link": "https://mentorcruise.com/mentor/tomiabe/",
         "ctaLabel": "Book me on MentorCruise"
       },
       {
-        "title": "Loblaw Digital",
+        "title": "Loblaw Agency",
         "year": "2024",
         "role": "Trainer",
-        "description": "Advanced prompting and generative workflow training for an internal AI committee.",
+        "description": "Advanced prompting and generative AI workflow training for the organisation's AI Committee and multidisciplinary teams. Over 277 participants joined the live session.",
         "icon": "presentation"
       },
       {
         "title": "African Climate Stories",
         "year": "2024",
         "role": "Facilitator",
-        "description": "An AI-driven infographic workshop for sustainability advocates translating research into visual narratives.",
+        "description": "A workshop for sustainability advocates and storytellers on generative AI, information design and visual storytelling for climate research. More than forty participants joined from across the continent.",
         "icon": "lightbulb"
       },
       {
         "title": "FITC E3 Conference",
         "year": "2024",
         "role": "Panelist",
-        "description": "A panel on ethical AI, responsible automation, and the future of work.",
+        "description": "A panel on artificial intelligence in human resources, bringing a design and user experience perspective to workplace automation and responsible adoption.",
         "icon": "messages-square"
       },
       {
         "title": "Nairametrics",
         "year": "2020",
         "role": "Speaker",
-        "description": "A strategy session for creative entrepreneurs navigating financial uncertainty.",
+        "description": "A strategy session on navigating financial uncertainty and building sustainable creative businesses, drawing on independent practice and commercial decision making.",
         "icon": "mic-vocal"
       }
     ]
