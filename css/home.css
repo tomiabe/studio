@@ -296,6 +296,15 @@ a{color:inherit}
   .grid>article.gc:nth-child(even) .gc-visual img{mask-image:linear-gradient(270deg, var(--black) 42%, color-mix(in oklab, var(--black) 72%, transparent) 63%, transparent 100%);-webkit-mask-image:linear-gradient(270deg, var(--black) 42%, color-mix(in oklab, var(--black) 72%, transparent) 63%, transparent 100%)}
   .grid>article.gc:nth-child(even) .gc-shade{background:linear-gradient(270deg, transparent 26%, var(--project) 56%)}
   .grid>article.gc:nth-child(even) .gc-copy{margin-left:0;margin-right:auto;padding:36px 20px 31px 38px}
+  /* The content study card runs its artwork whole. The scene is a square with the table and
+     the writing hands along the bottom, so the fixed split band would cut the story out of
+     it. The image column keeps its own square and the copy sits beside it. */
+  .gc[data-palette="tcon"] .gc-preview{display:grid;grid-template-columns:48% minmax(0,1fr);min-height:0}
+  .gc[data-palette="tcon"] .gc-visual{position:relative;inset:auto;height:auto;aspect-ratio:1}
+  .gc[data-palette="tcon"] .gc-copy{width:auto;margin-left:0;min-height:0}
+  .grid>article.gc[data-palette="tcon"]:nth-child(even) .gc-preview{grid-template-columns:minmax(0,1fr) 48%}
+  .grid>article.gc[data-palette="tcon"]:nth-child(even) .gc-visual{grid-column:2;grid-row:1}
+  .grid>article.gc[data-palette="tcon"]:nth-child(even) .gc-copy{grid-column:1;grid-row:1}
   .about{row-gap:0}
   .about h2{grid-column:1;grid-row:1}
   .about>div{grid-column:1;grid-row:2}
@@ -342,6 +351,7 @@ a{color:inherit}
   .grid>article.gc:nth-child(even) .gc-visual img{mask-image:linear-gradient(180deg, var(--black) 45%, color-mix(in oklab, var(--black) 86%, transparent) 64%, transparent 100%);-webkit-mask-image:linear-gradient(180deg, var(--black) 45%, color-mix(in oklab, var(--black) 86%, transparent) 64%, transparent 100%)}
   .grid>article.gc:nth-child(even) .gc-shade{background:linear-gradient(180deg, transparent 0%, color-mix(in oklab, var(--black) 4%, transparent) 37%, var(--project) 68%)}
   .grid>article.gc:nth-child(even) .gc-copy{margin-right:0;padding:249px 22px 23px}
+  .gc[data-palette="tcon"] .gc-visual{height:auto;aspect-ratio:1}
 }
 @media(max-width:600px){
   .wrap{width:calc(100% - 36px);max-width:none}
@@ -356,26 +366,4 @@ a{color:inherit}
   .gc-meta{font-size:10px}
   .gc-copy p{max-width:30em}
   .gc-action{padding-top:10px}
-}
-
-/* The content study art is one wide scene: the whole table with all five people. A square crop
-   loses someone and the split fade washes the rest into the card, so this card shows the picture
-   at its own ratio with no fade. Above 901 it keeps a column beside the copy; below that it runs
-   across the card, because a 52% column turns a 16:9 scene into a strip. */
-@media(min-width:901px){
-  .grid>article.gc[data-palette="tcon"] .gc-preview{display:grid;grid-template-columns:52% minmax(0,1fr);min-height:0}
-  .grid>article.gc[data-palette="tcon"] .gc-visual{position:relative;inset:auto;height:auto;display:flex;align-items:center;padding:26px 10px 26px 26px}
-  .grid>article.gc[data-palette="tcon"] .gc-visual img{width:100%;height:auto;aspect-ratio:1820/1024;object-fit:contain;border-radius:8px;transform:none;mask-image:none;-webkit-mask-image:none}
-  .grid>article.gc[data-palette="tcon"] .gc-shade{display:none}
-  .grid>article.gc[data-palette="tcon"] .gc-copy{width:auto;margin:0;min-height:0;padding:34px 38px 31px 22px}
-  .grid>article.gc[data-palette="tcon"]:nth-child(even) .gc-preview{grid-template-columns:minmax(0,1fr) 52%}
-  .grid>article.gc[data-palette="tcon"]:nth-child(even) .gc-visual{grid-column:2;grid-row:1;padding:26px 26px 26px 10px}
-  .grid>article.gc[data-palette="tcon"]:nth-child(even) .gc-copy{grid-column:1;grid-row:1;margin:0;padding:34px 22px 31px 38px}
-}
-@media(max-width:900px){
-  .grid>article.gc[data-palette="tcon"] .gc-preview{display:flex;flex-direction:column;min-height:0}
-  .grid>article.gc[data-palette="tcon"] .gc-visual{position:relative;inset:auto;height:auto;padding:20px 22px 0}
-  .grid>article.gc[data-palette="tcon"] .gc-visual img{width:100%;height:auto;aspect-ratio:1820/1024;object-fit:contain;border-radius:8px;transform:none;mask-image:none;-webkit-mask-image:none}
-  .grid>article.gc[data-palette="tcon"] .gc-shade{display:none}
-  .grid>article.gc[data-palette="tcon"] .gc-copy{width:auto;margin:0;min-height:0;padding:24px 22px 23px}
 }
