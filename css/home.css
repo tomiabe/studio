@@ -299,9 +299,9 @@ a{color:inherit}
   /* The content study card runs its artwork whole. The scene is a square with the table and
      the writing hands along the bottom, so the fixed split band would cut the story out of
      it. The image column keeps its own square and the copy sits beside it. */
-  .gc[data-palette="tcon"] .gc-preview{display:grid;grid-template-columns:48% minmax(0,1fr);min-height:0}
-  .gc[data-palette="tcon"] .gc-visual{position:relative;inset:auto;height:auto;aspect-ratio:1}
-  .gc[data-palette="tcon"] .gc-copy{width:auto;margin-left:0;min-height:0}
+  .grid>article.gc[data-palette="tcon"] .gc-preview{display:grid;grid-template-columns:48% minmax(0,1fr);min-height:0}
+  .grid>article.gc[data-palette="tcon"] .gc-visual{position:relative;inset:auto;height:auto;aspect-ratio:1}
+  .grid>article.gc[data-palette="tcon"] .gc-copy{width:auto;margin-left:0;min-height:0}
   .grid>article.gc[data-palette="tcon"]:nth-child(even) .gc-preview{grid-template-columns:minmax(0,1fr) 48%}
   .grid>article.gc[data-palette="tcon"]:nth-child(even) .gc-visual{grid-column:2;grid-row:1}
   .grid>article.gc[data-palette="tcon"]:nth-child(even) .gc-copy{grid-column:1;grid-row:1}
