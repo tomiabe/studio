@@ -210,6 +210,22 @@
     },
     {
       "kind": "work",
+      "id": "translayte-content",
+      "title": "Translayte Content",
+      "palette": "tcon",
+      "variant": "panel",
+      "image": "/images/work/TranslayteContent.jpg",
+      "category": "Social campaign design",
+      "period": "2024",
+      "summary": "Making a specialist translation service make sense to people who only ever meet it in a feed.",
+      "role": "Creative Direction, Illustration and Motion",
+      "details": "<p><strong>Role: </strong>Creative Direction, Illustration and Motion</p>\n<p>The marketing team came back with a different kind of ask: how a specialist service gets explained to people who only meet it in a social feed. I built one campaign system across eight sets, covering carousels, single image posts, motion pieces and an illustrated world drawn in a fixed generative style. The same shape carried every campaign, so certified translation became something a reader could recognise well before they needed to order it.</p><a href=\"/translayte-content/\">Read case study</a>",
+      "home": true,
+      "homeHidden": false,
+      "year": 2024
+    },
+    {
+      "kind": "work",
       "id": "fairbnb",
       "title": "Fairbnb",
       "palette": "fair",
