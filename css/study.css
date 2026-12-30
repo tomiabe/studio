@@ -84,7 +84,7 @@ button.chip{border:0;font-family:inherit;cursor:pointer}
 /* Campaign tiles. A marketing study shows artwork rather than product screens, so its
    images run three to a row and wrap, and its rail runs wider than the copy measure to
    give a social card enough room to be read. */
-.panel[data-project="translayte-content"] .rail{width:min(1120px, 100% - var(--space-12))}
+.panel[data-project="translayte-content"] .rail{width:min(1120px, 100% - var(--space-24))}
 .group{display:grid;gap:var(--space-3)}
 .group-label{margin:0;font-size:var(--text-xs);color:var(--studio-muted)}
 .tiles{display:grid;grid-template-columns:repeat(3, 1fr);gap:var(--space-4)}
@@ -101,7 +101,7 @@ button.chip{border:0;font-family:inherit;cursor:pointer}
 
 /* Motion rows. The badge sits on the artwork in both themes, so it keeps its own dark
    scrim instead of following --foreground, which turns pale in dark mode. */
-.motion{display:grid;grid-template-columns:560px minmax(0, 1fr);gap:var(--space-8);align-items:center;box-sizing:border-box;padding:var(--space-6);border-radius:var(--radius-2xl);background:var(--surface-strong);box-shadow:inset 0 0 0 1px var(--studio-line)}
+.motion{display:grid;grid-template-columns:560px minmax(0, 1fr);gap:var(--space-10);align-items:center;box-sizing:border-box;padding:var(--space-6);border-radius:var(--radius-2xl);background:var(--surface-strong);box-shadow:inset 0 0 0 1px var(--studio-line)}
 .motion :is(h2,h3){margin:0;font-size:var(--text-2xl);font-weight:500;line-height:1.2;letter-spacing:var(--tracking-tight)}
 .motion p{margin:0;line-height:var(--leading-copy);color:color-mix(in oklab, var(--foreground) 78%, transparent)}
 .vid{margin:0;display:grid;gap:var(--space-2)}
@@ -116,7 +116,7 @@ button.chip{border:0;font-family:inherit;cursor:pointer}
   .doc{gap:var(--space-10);padding:var(--space-16) 0}
   .measure,.rail{width:min(680px, 100% - var(--space-16))}
   .stats{gap:var(--space-5)}
-  .panel[data-project="translayte-content"] .rail{width:min(1120px, 100% - var(--space-10))}
+  .panel[data-project="translayte-content"] .rail{width:min(1120px, 100% - var(--space-16))}
   .tiles{gap:var(--space-3)}
   .motion{grid-template-columns:360px minmax(0, 1fr);gap:var(--space-5);padding:var(--space-5)}
 }
