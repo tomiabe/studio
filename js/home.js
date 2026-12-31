@@ -133,7 +133,7 @@
   // Reveal once on the way down, then stop watching. Reversing it makes a long
   // scroll flicker, and the live site does not do it either.
   if ("IntersectionObserver" in window && !reduce.matches) {
-    const targets = document.querySelectorAll(".hero h1,.hero p,.hero .buttons,.section-head>*,.pagehead>*,.gc .gc-visual,.gc .gc-copy,.smallcard,.engage-feature>*,.engagement,.about>*,.feature>*");
+    const targets = document.querySelectorAll(".hero h1,.hero p,.hero .buttons,.section-head>*,.pagehead>*,.gc .gc-visual,.gc .gc-copy,.smallcard,.engagement,.about>*,.feature>*");
     targets.forEach((target) => {
       target.classList.add("scroll-reveal");
       if (target.matches(".gc-visual,.about img")) target.classList.add("reveal-visual");
