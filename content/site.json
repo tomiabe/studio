@@ -112,15 +112,6 @@
     "description": "Talks, panels, workshops and training on the intersection of design, creative technology, artificial intelligence and entrepreneurship, given to creative professionals, corporate teams and industry leaders since 2020.",
     "items": [
       {
-        "title": "MentorCruise",
-        "year": "Since 2022",
-        "role": "Product & Design Mentor",
-        "description": "Nearly five years of one to one mentorship for product designers and digital professionals across international markets, covering UX and product design, technical workflows, portfolio development and career progression.\n\nEach plan is built around individual goals, pairing practical design critique with the decisions, communication and new tools that come with the work. Selected sessions are published in the MentorCruise Meet the Mentor interview series.",
-        "icon": "graduation-cap",
-        "link": "https://mentorcruise.com/mentor/tomiabe/",
-        "ctaLabel": "Book me on MentorCruise"
-      },
-      {
         "title": "Loblaw Agency",
         "year": "2024",
         "role": "Trainer",
@@ -147,6 +138,15 @@
         "role": "Speaker",
         "description": "A strategy session on navigating financial uncertainty and building sustainable creative businesses, drawing on independent practice and commercial decision making.",
         "icon": "mic-vocal"
+      },
+      {
+        "title": "MentorCruise",
+        "year": "Since 2022",
+        "role": "Product & Design Mentor",
+        "description": "One to one mentorship for product designers and digital professionals on UX and product design, technical workflows, portfolio development and career progression.",
+        "icon": "graduation-cap",
+        "link": "https://mentorcruise.com/mentor/tomiabe/",
+        "ctaLabel": "Book me on MentorCruise"
       }
     ]
   },
