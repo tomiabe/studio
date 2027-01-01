@@ -11,6 +11,7 @@
   --leading-copy:1.68;
   --leading-snug:1.25;
   --space-20:80px;
+  --studio-plate-fade:#fffafb;
   --mock-drop-1:color-mix(in oklab, var(--foreground) 45%, transparent);
   --mock-drop-2:color-mix(in oklab, var(--foreground) 25%, transparent);
   --mock-edge:color-mix(in oklab, var(--background) 40%, transparent);
@@ -89,20 +90,25 @@ button.chip{border:0;font-family:inherit;cursor:pointer}
 .plate-frame img{display:block;width:100%;height:auto}
 .plate figcaption{font-size:var(--text-sm);color:var(--studio-muted)}
 
-/* Plate crop: a fixed window onto a long artboard, for the screen too tall to read
-   whole. data-focus picks the band and data-fade dissolves the cut edge into the page
-   so the excerpt does not read as a cropped screenshot. */
-.plate-crop{margin:0;display:grid;gap:var(--space-3)}
+/* Plate crop: a window onto a long artboard, for the screen too tall to read whole. The
+   window caps the height instead of fixing it, so a screen narrower than the window shows
+   complete rather than losing its sides, and data-focus slides a taller one up to the band
+   that matters. data-fade dissolves the cut edge into the screen's own surface. */
+.plate-crop{margin:0;display:grid;gap:var(--space-3);--pc-h:var(--space-24)}
 .pc-frame{position:relative;overflow:hidden;border-radius:var(--radius-2xl);background:var(--background);box-shadow:inset 0 0 0 1px var(--studio-line), 0 30px 60px -40px var(--mock-drop-1)}
-.pc-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pc-focus, 50% 0%)}
-.plate-crop[data-height="strip"] .pc-frame{height:112px}
-.plate-crop[data-height="win"] .pc-frame{height:420px}
-.plate-crop[data-height="half"] .pc-frame{height:620px}
-.plate-crop[data-height="full"] .pc-frame{height:860px}
-.plate-crop[data-focus="top"]{--pc-focus:50% 0%}
-.plate-crop[data-focus="mid"]{--pc-focus:50% 40%}
-.plate-crop[data-focus="bottom"]{--pc-focus:50% 100%}
-.plate-crop[data-fade="ground"] .pc-frame::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(180deg, transparent, var(--studio-page))}
+.pc-frame img{display:block;width:100%;height:auto;transform:translateY(min(0px, calc(-1 * var(--pc-shift, 0) * (100% - var(--pc-h)))))}
+.plate-crop[data-height="strip"]{--pc-h:112px}
+.plate-crop[data-height="win"]{--pc-h:420px}
+.plate-crop[data-height="half"]{--pc-h:620px}
+.plate-crop[data-height="full"]{--pc-h:860px}
+.plate-crop[data-height="strip"] .pc-frame,
+.plate-crop[data-height="win"] .pc-frame,
+.plate-crop[data-height="half"] .pc-frame,
+.plate-crop[data-height="full"] .pc-frame{height:auto;max-height:var(--pc-h)}
+.plate-crop[data-focus="top"]{--pc-shift:0}
+.plate-crop[data-focus="mid"]{--pc-shift:.4}
+.plate-crop[data-focus="bottom"]{--pc-shift:1}
+.plate-crop[data-fade="ground"] .pc-frame::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(180deg, transparent, var(--studio-plate-fade))}
 .plate-crop figcaption{font-size:var(--text-sm);line-height:var(--leading-snug);color:var(--studio-muted)}
 
 /* Campaign tiles. A marketing study shows artwork rather than product screens, so its
@@ -141,10 +147,10 @@ button.chip{border:0;font-family:inherit;cursor:pointer}
   .measure,.rail{width:min(680px, 100% - var(--space-16))}
   .stats{gap:var(--space-5)}
   .fails{column-gap:var(--space-8)}
-  .plate-crop[data-height="full"] .pc-frame{height:640px}
-  .plate-crop[data-height="half"] .pc-frame{height:480px}
-  .plate-crop[data-height="win"] .pc-frame{height:340px}
-  .plate-crop[data-height="strip"] .pc-frame{height:92px}
+  .plate-crop[data-height="full"]{--pc-h:640px}
+  .plate-crop[data-height="half"]{--pc-h:480px}
+  .plate-crop[data-height="win"]{--pc-h:340px}
+  .plate-crop[data-height="strip"]{--pc-h:92px}
   .panel[data-project="translayte-content"] .rail{width:min(1120px, 100% - var(--space-16))}
   .tiles{gap:var(--space-3)}
   .motion{grid-template-columns:360px minmax(0, 1fr);gap:var(--space-5);padding:var(--space-5)}
@@ -168,10 +174,10 @@ button.chip{border:0;font-family:inherit;cursor:pointer}
   .measure,.rail{width:min(680px, 100% - var(--space-6))}
   .stats{grid-template-columns:1fr;gap:var(--space-5)}
   .fails{grid-template-columns:1fr;row-gap:var(--space-6)}
-  .plate-crop[data-height="full"] .pc-frame{height:460px}
-  .plate-crop[data-height="half"] .pc-frame{height:380px}
-  .plate-crop[data-height="win"] .pc-frame{height:300px}
-  .plate-crop[data-height="strip"] .pc-frame{height:74px}
+  .plate-crop[data-height="full"]{--pc-h:460px}
+  .plate-crop[data-height="half"]{--pc-h:380px}
+  .plate-crop[data-height="win"]{--pc-h:300px}
+  .plate-crop[data-height="strip"]{--pc-h:74px}
   .panel[data-project="translayte-content"] .rail{width:min(1120px, 100% - var(--space-6))}
   .tiles,.tiles.trio{grid-template-columns:repeat(2, 1fr);gap:var(--space-3)}
   .motion{grid-template-columns:1fr;gap:var(--space-4);padding:var(--space-4)}
