@@ -1,6 +1,22 @@
 {
   "entries": [
     {
+      "kind": "project",
+      "id": "nigerian-buildings",
+      "title": "Nigerian Buildings Illustrated",
+      "palette": "ochre",
+      "variant": "panel",
+      "image": "/images/projects/NigerianBuildings.jpg",
+      "category": "Illustration",
+      "period": "2016 to 2026",
+      "summary": "Ten Nigerian buildings drawn as flat vectors in 2016, then painted again in 2026 from written prompts.",
+      "role": "",
+      "details": "<p>I made the 2016 set in Illustrator to practise colour, under a rule that each building had to be recognisable from one view with no caption. In 2026 I ran the same ten through a painted look I built out of prompts.</p><a href=\"/nigerian-buildings/\">Read case study</a>",
+      "home": true,
+      "homeHidden": false,
+      "year": 2026
+    },
+    {
       "kind": "work",
       "id": "susinsight",
       "title": "Susinsight",
